@@ -1,0 +1,292 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap");
+
+:root {
+  --bg-1: #0e1b2c;
+  --bg-2: #1f3a45;
+  --bg-day: radial-gradient(1200px 800px at 10% -20%, #5bb3ff 0%, transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, #77f2d0 0%, transparent 55%),
+    linear-gradient(160deg, #0c3b5a, #1f6a6a);
+  --bg-night: radial-gradient(1200px 800px at 10% -20%, #262a56 0%, transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, #3c1f5c 0%, transparent 55%),
+    linear-gradient(160deg, #0b1222, #1b2540);
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.16);
+  --line: rgba(255, 255, 255, 0.22);
+  --accent: #ffd166;
+  --accent-2: #62d0ff;
+  --accent-3: #ff7ab6;
+  --text: #f2f6f8;
+  --muted: rgba(242, 246, 248, 0.7);
+  --shadow: 0 20px 60px rgba(6, 13, 25, 0.45);
+  --glow: 0 0 40px rgba(98, 208, 255, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg-night);
+  overflow-x: hidden;
+  background-attachment: fixed;
+}
+
+body[data-theme="day"] {
+  background: var(--bg-day);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20vmax;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.12), transparent 70%);
+  animation: float 18s ease-in-out infinite;
+}
+
+body::after {
+  animation-delay: -9s;
+  transform: translate(12vmax, -6vmax);
+  opacity: 0.7;
+}
+
+body::before {
+  mix-blend-mode: screen;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(-8vmax, -6vmax);
+  }
+  50% {
+    transform: translate(6vmax, 8vmax);
+  }
+}
+
+header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px 12px;
+}
+
+.input-container {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.input-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: translateX(-120%);
+  animation: sheen 6s ease-in-out infinite;
+}
+
+.input-container input {
+  width: min(320px, 60vw);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(11, 21, 34, 0.7);
+  color: var(--text);
+  outline: none;
+  font-size: 0.95rem;
+  position: relative;
+  z-index: 1;
+}
+
+.input-container input::placeholder {
+  color: var(--muted);
+}
+
+.input-container input:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 2px rgba(98, 208, 255, 0.25);
+}
+
+button {
+  font-family: inherit;
+}
+
+.input-container button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #ff9f1c);
+  color: #1c1c1c;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.input-container button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(255, 193, 7, 0.3);
+}
+
+.ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.ghost:hover {
+  box-shadow: 0 10px 20px rgba(98, 208, 255, 0.2);
+}
+
+.ghost.small {
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+main {
+  min-height: calc(100vh - 120px);
+  display: grid;
+  place-items: center;
+  padding: 12px 16px 40px;
+}
+
+.weather-card {
+  width: min(860px, 92vw);
+  border-radius: 32px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow), var(--glow);
+  padding: 32px 36px;
+  animation: rise 0.8s ease-out both;
+  position: relative;
+  overflow: hidden;
+}
+
+.weather-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(400px 200px at 80% 10%, rgba(255, 209, 102, 0.24), transparent 60%),
+    radial-gradient(320px 180px at 10% 90%, rgba(98, 208, 255, 0.2), transparent 60%);
+  pointer-events: none;
+}
+
+.weather-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.primary {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.temperature {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.temperature .temp-unit {
+  font-size: 1.4rem;
+  opacity: 0.8;
+}
+
+.location-date {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.location {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+.weather-status {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+}
+
+.weather-status img {
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+  animation: floatIcon 6s ease-in-out infinite;
+}
+
+.condition {
+  font-weight: 600;
+  color: var(--text);
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  50% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes floatIcon {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  .weather-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .primary {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
